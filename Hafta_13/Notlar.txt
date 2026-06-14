@@ -1,0 +1,53 @@
+## 🔁 LSTM (Long Short-Term Memory)
+
+### 📌 Nedir?
+- 1997'de geliştirilen bir RNN türüdür.
+- Uzun süreli bağımlılıkları öğrenebilir.
+- İçerisinde **giriş kapısı**, **çıkış kapısı** ve **unutma kapısı** vardır.
+
+### ✅ Avantajları:
+- Uzun zaman aralıklarındaki bağıntıları daha iyi öğrenir.
+- Karmaşık dil yapılarında daha başarılıdır (örneğin paragraf düzeyinde anlam analizi).
+- Overfitting’e karşı daha dayanıklıdır.
+
+### ❌ Dezavantajları:
+- Daha **yavaş** çalışır (GRU’ya göre).
+- Daha **fazla parametre** içerir → daha fazla hesaplama kaynağı gerekir.
+- Aşırı karmaşık yapısı küçük veri setlerinde aşırı öğrenmeye sebep olabilir.
+
+---
+
+## 🔁 GRU (Gated Recurrent Unit)
+
+### 📌 Nedir?
+- 2014’te önerilen daha sade bir yapıya sahip RNN türevidir.
+- LSTM’e benzer şekilde uzun bağımlılıkları öğrenebilir ama daha az kapı içerir (giriş ve unutma birleşik, çıkış kapısı yok).
+
+### ✅ Avantajları:
+- Daha **hızlı** ve daha **hafif** modeldir (daha az parametre).
+- Daha **az hesaplama** gerektirir.
+- Küçük veri setlerinde genellikle LSTM kadar iyi performans verir.
+
+### ❌ Dezavantajları:
+- Çok uzun ve karmaşık dizilerde LSTM kadar başarılı olmayabilir.
+- Dil modelleme gibi çok hassas bağımlılık ilişkilerinde bazen LSTM daha üstündür.
+
+---
+
+## 🔍 Karşılaştırma Özeti
+
+| Özellik          | LSTM                         | GRU                                 |
+|----------------  |------------------------------|-------------------------------------|
+| Yapı             | Karmaşık (3 kapı)            | Daha basit (2 kapı)                 |
+| Parametre Sayısı | Daha fazla                   | Daha az                             |
+| Hesaplama Hızı   | Daha yavaş                   | Daha hızlı                          |
+| Performans       | Uzun bağımlılıklarda iyi     | Kısa-orta bağımlılıklarda iyi       |
+| Kullanım Durumu  | Büyük veriler, kompleks dil  | Gerçek zamanlı işler, küçük veriler |
+
+---
+
+## 🧠 Ne Zaman Hangisini Kullanmalı?
+
+- **Verin küçükse, model hızlı çalışmalıysa → GRU**
+- **Verin büyükse, çok uzun diziler varsa → LSTM**
+- **Deneysel olarak** her ikisini de denemek en iyi yaklaşım.

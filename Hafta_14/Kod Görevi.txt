@@ -1,0 +1,39 @@
+Bu örnek, Hugging Face ekosisteminde **sıfırdan küçük ölçekli bir metin sınıflandırma uygulaması** yapıyor. Detaylı adım adım açıklayayım:
+
+---
+
+### 📌 **Ne Yapıyor Bu Kod?**
+1. **IMDb Film Yorumları Veri Setini Yüklüyor**  
+   - `datasets` kütüphanesinden `imdb` veri seti çekiliyor.
+   - Yorumlar **pozitif** veya **negatif** olarak etiketli.
+   - Tüm veri seti çok büyük olduğu için **3000 eğitim** ve **1000 test örneği** seçiliyor (hızlı çalışsın diye).
+
+2. **Bir DistilBERT Modeli ve Tokenizer'ı Kullanıyor**  
+   - **`distilbert-base-uncased`** modeli:  
+     BERT'in küçültülmüş ve daha hızlı bir versiyonu.
+   - **Tokenizer** sayesinde metinler modelin anlayabileceği **sayılara (tokenlara)** çevriliyor.
+
+3. **Metinleri Tokenize Ediyor**  
+   - Her bir metni alıyor.
+   - Maksimum uzunlukta **padding** ve **truncation** yaparak uygun forma getiriyor.
+   - Böylece tüm metinler sabit uzunlukta oluyor.
+
+4. **Trainer API ile Eğitim Ayarlarını Yapıyor**  
+   - Batch size, öğrenme oranı, epoch sayısı gibi parametreler tanımlanıyor.
+   - Eğitim sırasında **her epoch sonunda doğrulama** yapılıyor.
+
+5. **Modeli Eğitiyor**  
+   - `Trainer` nesnesi kullanılarak model eğitiliyor.
+   - GPU varsa otomatik kullanıyor.
+
+6. **Modeli Değerlendiriyor**  
+   - Test veri seti üzerinde doğruluk (accuracy) metriğini hesaplıyor.
+   - Sonuç olarak: Modelin, hiç görmediği yorumları **pozitif/negatif** olarak ne kadar doğru tahmin ettiği bulunuyor.
+
+---
+
+### 🎯 **Sonuç Olarak**
+Bu kodla küçük bir veri seti üzerinde:
+- **DistilBERT modeli** sıfırdan **ince ayarlanıyor** (fine-tuning).
+- **Eğitim ve test süreci** profesyonel bir pipeline ile tamamlanıyor.
+- Gerçek dünya NLP projelerinde kullanabileceğin **temel bir şablon** oluşuyor.
